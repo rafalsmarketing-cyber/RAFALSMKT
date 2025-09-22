@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAFALSMKT - Marketing Digital para Comércios Locais</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SP3S3C5QNJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-SP3S3C5QNJ');
+    </script>
+    
     <style>
         /* Reset e variáveis de cores */
         :root {
@@ -305,10 +315,29 @@
         .btn-linkedin:hover {
             background-color: #005885;
         }
+
+        .btn-email {
+            background-color: var(--roxo-principal);
+            color: var(--branco);
+        }
+        
+        .btn-email:hover {
+            background-color: var(--roxo-escuro);
+        }
         
         .contact-info {
             margin-top: 3rem;
             font-size: 1.1rem;
+        }
+
+        .email-link {
+            color: var(--roxo-suave);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
         }
         
         /* Rodapé */
@@ -388,7 +417,7 @@
         <div class="container">
             <h1>Faça seu comércio local crescer no digital</h1>
             <p>Especialista em marketing digital para pequenos negócios de bairro. Estratégias personalizadas para aumentar sua visibilidade, atrair mais clientes e impulsionar suas vendas.</p>
-            <a href="#contact" class="btn">Quero crescer meu negócio</a>
+            <a href="#contact" class="btn" onclick="gtag('event', 'click', {'event_category': 'cta', 'event_label': 'hero_button'});">Quero crescer meu negócio</a>
         </div>
     </section>
 
@@ -477,16 +506,22 @@
             <p>Pronto para levar seu comércio para o próximo nível? Entre em contato e vamos criar uma estratégia que funcione para o seu negócio!</p>
             
             <div class="contact-buttons">
-                <a href="https://wa.me/5511994087812" class="btn btn-whatsapp" target="_blank">
+                <a href="https://wa.me/5511994087812" class="btn btn-whatsapp" 
+                   onclick="gtag('event', 'click', {'event_category': 'contato', 'event_label': 'whatsapp'});">
                     WhatsApp: (11) 99408-7812
                 </a>
-                <a href="https://www.linkedin.com/in/rafaelaszmkt/" class="btn btn-linkedin" target="_blank">
+                <a href="https://www.linkedin.com/in/rafaelaszmkt/" class="btn btn-linkedin"
+                   onclick="gtag('event', 'click', {'event_category': 'contato', 'event_label': 'linkedin'});">
                     LinkedIn
+                </a>
+                <a href="mailto:rafalsmarketing@gmail.com" class="btn btn-email"
+                   onclick="gtag('event', 'click', {'event_category': 'contato', 'event_label': 'email'});">
+                    Email: rafalsmarketing@gmail.com
                 </a>
             </div>
             
             <div class="contact-info">
-                <p>Email: contato@rafalsmkt.com.br</p>
+                <p>Entre em contato por: <a href="mailto:rafalsmarketing@gmail.com" class="email-link">rafalsmarketing@gmail.com</a></p>
                 <p>Atendimento personalizado para comércios de São Paulo e região</p>
             </div>
         </div>
@@ -496,8 +531,20 @@
     <footer>
         <div class="container">
             <p>RAFALSMKT - Marketing Digital para Comércios Locais</p>
+            <p>Email: <a href="mailto:rafalsmarketing@gmail.com" style="color: #9370DB;">rafalsmarketing@gmail.com</a></p>
             <p>&copy; 2023 Todos os direitos reservados</p>
         </div>
     </footer>
+
+    <script>
+        // Tracking de scroll para ver engajamento
+        window.addEventListener('scroll', function() {
+            gtag('event', 'scroll', {
+                'event_category': 'engajamento',
+                'event_label': 'scroll_depth',
+                'value': Math.round((window.scrollY / document.body.scrollHeight) * 100)
+            });
+        });
+    </script>
 </body>
 </html>
